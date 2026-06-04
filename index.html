@@ -1,0 +1,1032 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Moment – Event & Party Rentals</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&family=DM+Sans:wght@300;400;500&family=Tajawal:wght@300;400;500;700&family=Readex+Pro:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #f472b6; --pink-light: #fce7f3; --pink-deep: #db2777;
+    --purple: #a855f7; --blue: #60a5fa; --red: #f87171;
+    --gold: #f59e0b; --cream: #fff9f5; --dark: #1a0a12;
+    --text: #3d1a2e; --muted: #9d7a8a;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'DM Sans',sans-serif; background:var(--cream); color:var(--text); overflow-x:hidden; transition:opacity 0.25s ease,transform 0.25s ease; }
+
+  /* Arabic fonts */
+  html[lang="ar"] body,html[lang="ar"] .btn,html[lang="ar"] .section-label,
+  html[lang="ar"] .offer-card p,html[lang="ar"] .price-features li,
+  html[lang="ar"] .price-unit,html[lang="ar"] .theme-card p,
+  html[lang="ar"] .price-badge,html[lang="ar"] footer p,
+  html[lang="ar"] .order-form label,html[lang="ar"] .order-form input,
+  html[lang="ar"] .order-form select,html[lang="ar"] .drink-label,
+  html[lang="ar"] .theme-option label { font-family:'Tajawal',sans-serif; }
+  html[lang="ar"] .hero h1,html[lang="ar"] .section-title,
+  html[lang="ar"] .offer-card h3,html[lang="ar"] .theme-card h3,
+  html[lang="ar"] .price-card h3,html[lang="ar"] .price-amount { font-family:'Readex Pro',sans-serif; font-style:normal; }
+  html[lang="ar"] .hero-sub,html[lang="ar"] .section-desc,html[lang="ar"] .occasion-tag { font-family:'Tajawal',sans-serif; letter-spacing:0; }
+  html[lang="ar"] .hero h1 em,html[lang="ar"] .section-title em { font-style:normal; }
+
+  /* Lang switcher */
+  .lang-switcher { position:fixed; top:1.2rem; right:1.5rem; z-index:1000; display:flex; background:rgba(26,10,18,0.8); backdrop-filter:blur(16px); border:1px solid rgba(244,114,182,0.25); border-radius:100px; padding:0.3rem; box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+  html[lang="ar"] .lang-switcher { right:auto; left:1.5rem; }
+  .lang-btn { padding:0.38rem 0.9rem; border-radius:100px; border:none; background:transparent; color:rgba(255,255,255,0.5); font-size:0.78rem; font-weight:500; cursor:pointer; transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1); font-family:'DM Sans',sans-serif; }
+  .lang-btn.active { background:linear-gradient(135deg,var(--pink-deep),var(--purple)); color:#fff; box-shadow:0 4px 15px rgba(219,39,119,0.4); transform:scale(1.05); }
+  .lang-btn:hover:not(.active) { color:rgba(255,255,255,0.85); background:rgba(255,255,255,0.08); }
+  /* Dark mode toggle */
+  .theme-toggle { position:fixed; top:1.2rem; left:1.5rem; z-index:1001; height:46px; min-width:96px; padding:0 1rem; display:flex; align-items:center; justify-content:center; gap:0.45rem; border-radius:100px; border:1px solid rgba(244,114,182,0.25); background:rgba(26,10,18,0.82); color:#fff; cursor:pointer; box-shadow:0 8px 32px rgba(0,0,0,0.3); backdrop-filter:blur(16px); transition:transform 0.3s ease,background 0.3s ease,box-shadow 0.3s ease; }
+  html[lang="ar"] .theme-toggle { left:auto; right:1.5rem; }
+  .theme-toggle:hover { transform:translateY(-2px); box-shadow:0 12px 36px rgba(219,39,119,0.28); }
+  .theme-toggle span { font-size:1.15rem; line-height:1; transition:transform 0.3s ease; }
+  .theme-toggle strong { font-family:'DM Sans',sans-serif; font-size:0.78rem; font-weight:600; letter-spacing:0.04em; }
+  body.dark-mode { --cream:#120811; --text:#f8eaf3; --muted:#caa8ba; --dark:#080308; background:#120811; }
+  body.dark-mode .theme-toggle { background:linear-gradient(135deg,var(--pink-deep),var(--purple)); }
+  body.dark-mode .theme-toggle span { transform:rotate(18deg); }
+  body.dark-mode .offer, body.dark-mode .gallery, body.dark-mode .occasions { background:#120811; }
+  body.dark-mode .pricing { background:linear-gradient(135deg,#130713 0%,#1f0a24 100%); }
+  body.dark-mode .offer-card, body.dark-mode .price-card, body.dark-mode .occasion-tag, body.dark-mode .masonry-item { background:#1f101d; border-color:rgba(244,114,182,0.22); }
+  body.dark-mode .section-title, body.dark-mode .offer-card h3, body.dark-mode .price-card h3 { color:#fff; }
+  body.dark-mode .price-features li, body.dark-mode .occasion-tag { color:#f4dce8; border-bottom-color:rgba(255,255,255,0.08); }
+
+  /* Hero */
+  .hero { min-height:100vh; position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden; background:var(--dark); }
+  .hero-bg { position:absolute; inset:0; background: radial-gradient(ellipse 80% 60% at 20% 40%,rgba(244,114,182,0.35) 0%,transparent 60%), radial-gradient(ellipse 60% 50% at 80% 60%,rgba(168,85,247,0.25) 0%,transparent 60%), radial-gradient(ellipse 40% 40% at 50% 10%,rgba(96,165,250,0.15) 0%,transparent 60%); }
+  .confetti { position:absolute; inset:0; overflow:hidden; }
+  .confetti span { position:absolute; width:6px; height:6px; border-radius:50%; animation:float linear infinite; opacity:0.6; }
+  @keyframes float { 0%{transform:translateY(100vh) rotate(0deg);opacity:0} 10%{opacity:0.6} 90%{opacity:0.6} 100%{transform:translateY(-10vh) rotate(720deg);opacity:0} }
+  .hero-content { position:relative; z-index:2; text-align:center; padding:2rem; animation:fadeUp 1s ease both; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)} }
+  .hero-badge { display:inline-block; background:rgba(244,114,182,0.2); border:1px solid rgba(244,114,182,0.4); color:var(--pink); font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; padding:0.4rem 1.2rem; border-radius:100px; margin-bottom:1.5rem; backdrop-filter:blur(10px); }
+  html[lang="ar"] .hero-badge { letter-spacing:0; font-size:0.85rem; }
+  .hero h1 { font-family:'Playfair Display',serif; font-size:clamp(3.5rem,10vw,7rem); color:#fff; line-height:1; margin-bottom:0.5rem; }
+  .hero h1 em { font-style:italic; color:var(--pink); }
+  .hero-sub { font-family:'Cormorant Garamond',serif; font-size:clamp(1.1rem,3vw,1.6rem); color:rgba(255,255,255,0.65); margin-bottom:2.5rem; font-weight:300; letter-spacing:0.05em; }
+  .hero-cta { display:inline-flex; gap:1rem; flex-wrap:wrap; justify-content:center; }
+  .btn { padding:0.85rem 2rem; border-radius:100px; font-family:'DM Sans',sans-serif; font-size:0.9rem; font-weight:500; cursor:pointer; transition:all 0.3s ease; text-decoration:none; display:inline-block; }
+  .btn-primary { background:linear-gradient(135deg,var(--pink-deep),var(--purple)); color:#fff; border:none; box-shadow:0 8px 30px rgba(219,39,119,0.4); }
+  .btn-primary:hover { transform:translateY(-3px); box-shadow:0 14px 40px rgba(219,39,119,0.5); }
+  .btn-outline { background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.3); backdrop-filter:blur(10px); }
+  .btn-outline:hover { background:rgba(255,255,255,0.1); transform:translateY(-3px); }
+  .scroll-hint { position:absolute; bottom:2rem; left:50%; transform:translateX(-50%); color:rgba(255,255,255,0.4); font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; display:flex; flex-direction:column; align-items:center; gap:0.5rem; animation:bounce 2s ease infinite; }
+  .scroll-hint::after { content:''; width:1px; height:40px; background:linear-gradient(to bottom,rgba(244,114,182,0.6),transparent); }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+  /* Sections */
+  section { padding:5rem 1.5rem; }
+  .container { max-width:1100px; margin:0 auto; }
+  .section-label { font-size:0.7rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--pink-deep); margin-bottom:0.75rem; font-weight:500; }
+  .section-title { font-family:'Playfair Display',serif; font-size:clamp(2rem,5vw,3rem); color:var(--dark); margin-bottom:1.2rem; line-height:1.15; }
+  .section-title em { color:var(--pink-deep); font-style:italic; }
+  .section-desc { font-family:'Cormorant Garamond',serif; font-size:1.15rem; color:var(--muted); max-width:580px; line-height:1.7; }
+
+  /* Offer */
+  .offer { background:#fff; }
+  .offer-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; margin-top:3rem; }
+  .offer-card { background:var(--cream); border:1px solid rgba(244,114,182,0.15); border-radius:20px; padding:2rem; transition:all 0.3s ease; position:relative; overflow:hidden; }
+  .offer-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--pink),var(--purple)); opacity:0; transition:opacity 0.3s; }
+  .offer-card:hover { transform:translateY(-6px); box-shadow:0 20px 50px rgba(219,39,119,0.1); }
+  .offer-card:hover::before { opacity:1; }
+  .offer-icon { font-size:2.2rem; margin-bottom:1rem; }
+  .offer-card h3 { font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--dark); margin-bottom:0.5rem; }
+  .offer-card p { font-size:0.9rem; color:var(--muted); line-height:1.6; }
+
+  /* Themes */
+  .themes { background:var(--dark); }
+  .themes .section-title { color:#fff; }
+  .themes .section-desc { color:rgba(255,255,255,0.5); }
+  .themes .section-label { color:var(--pink); }
+  .theme-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.2rem; margin-top:3rem; }
+  .theme-card { border-radius:20px; padding:2.5rem 1.5rem; text-align:center; cursor:pointer; transition:transform 0.3s ease; }
+  .theme-card:hover { transform:scale(1.04); }
+  .theme-card.pink { background:linear-gradient(145deg,#831843,#be185d); border:1px solid rgba(244,114,182,0.3); }
+  .theme-card.blue { background:linear-gradient(145deg,#1e3a5f,#1d4ed8); border:1px solid rgba(96,165,250,0.3); }
+  .theme-card.purple { background:linear-gradient(145deg,#3b0764,#7c3aed); border:1px solid rgba(168,85,247,0.3); }
+  .theme-card.red { background:linear-gradient(145deg,#7f1d1d,#dc2626); border:1px solid rgba(248,113,113,0.3); }
+  .theme-dot { width:60px; height:60px; border-radius:50%; margin:0 auto 1rem; display:flex; align-items:center; justify-content:center; font-size:1.8rem; background:rgba(255,255,255,0.15); backdrop-filter:blur(10px); }
+  .theme-card h3 { font-family:'Playfair Display',serif; color:#fff; font-size:1.3rem; margin-bottom:0.4rem; }
+  .theme-card p { color:rgba(255,255,255,0.6); font-size:0.85rem; }
+
+  /* ── GALLERY ── */
+  .gallery { background:var(--cream); }
+  .gallery .section-label { color:var(--pink-deep); }
+  html[lang="ar"] .gallery .section-label { letter-spacing:0; }
+
+  .masonry-grid {
+    columns: 3;
+    column-gap: 0.9rem;
+    margin-top: 2.2rem;
+  }
+  @media(max-width:768px){ .masonry-grid { columns:2; } }
+  @media(max-width:480px){
+    .masonry-grid { columns:1; }
+    .masonry-item img,
+    .masonry-item.tall img,
+    .masonry-item.medium img,
+    .masonry-item.short img { height: 240px; }
+    .masonry-item.portrait-916 img { aspect-ratio: 9 / 16; height: auto; }
+  .masonry-item.portrait-913 img { aspect-ratio: 9 / 13; height: auto; }
+  }
+
+  .masonry-item {
+    break-inside: avoid;
+    margin-bottom: 0.9rem;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    background: #f0e6ee;
+    border: 1px solid rgba(244,114,182,0.15);
+    transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.35s ease;
+  }
+  .masonry-item:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 20px 50px rgba(219,39,119,0.18);
+  }
+  .masonry-item img {
+    width: 100%;
+    height: 220px;
+    display: block;
+    object-fit: cover;
+  }
+  .masonry-item.tall img { height: 270px; }
+  .masonry-item.medium img { height: 230px; }
+  .masonry-item.short img { height: 185px; }
+  .masonry-item.portrait-916 img { aspect-ratio: 9 / 16; height: auto; }
+  .masonry-item.portrait-913 img { aspect-ratio: 9 / 13; height: auto; }
+  /* Tall placeholders get more height */
+  .masonry-item.tall .gallery-placeholder { height: 270px; }
+  .masonry-item.short .gallery-placeholder { height: 185px; }
+  .masonry-item.medium .gallery-placeholder { height: 230px; }
+
+  .gallery-placeholder {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    background: linear-gradient(145deg, #fce7f3, #f5f3ff);
+    position: relative;
+    overflow: hidden;
+  }
+  .gallery-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 40%, rgba(244,114,182,0.18) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 70%, rgba(168,85,247,0.12) 0%, transparent 60%);
+  }
+  .gallery-placeholder .ph-icon {
+    font-size: 2rem;
+    position: relative;
+    z-index: 1;
+    opacity: 0.5;
+  }
+  .gallery-placeholder .ph-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 0 1rem;
+  }
+  html[lang="ar"] .gallery-placeholder .ph-label { font-family: 'Tajawal', sans-serif; }
+  .masonry-item.has-image .gallery-placeholder { display:none; }
+
+  /* Hover overlay on real images */
+  .masonry-item .img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(26,10,18,0.7) 0%, transparent 55%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.2rem;
+  }
+  .masonry-item:hover .img-overlay { opacity: 1; }
+  .img-overlay span {
+    color: #fff;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+  }
+  html[lang="ar"] .img-overlay span { font-family: 'Tajawal', sans-serif; }
+
+  /* Lightbox */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,0,8,0.92);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    backdrop-filter: blur(12px);
+  }
+  .lightbox.open { display: flex; animation: fadeUp 0.25s ease; }
+  .lightbox-inner { position: relative; max-width: 860px; width: 100%; }
+  .lightbox-inner img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+    display: block;
+    max-height: 85vh;
+    object-fit: contain;
+  }
+  .lightbox-close {
+    position: absolute;
+    top: -14px; right: -14px;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--pink-deep);
+    border: none;
+    color: #fff;
+    font-size: 1.3rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(219,39,119,0.5);
+    transition: transform 0.2s;
+  }
+  .lightbox-close:hover { transform: scale(1.1) rotate(90deg); }
+
+  /* Pricing */
+  .pricing { background:linear-gradient(135deg,#fdf2f8 0%,#f5f3ff 100%); }
+  .pricing-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:2rem; margin-top:3rem; align-items:start; }
+  .price-card { background:#fff; border-radius:24px; padding:2.5rem; border:1px solid rgba(244,114,182,0.2); transition:all 0.3s ease; }
+  .price-card.featured { background:linear-gradient(145deg,#831843,#6b21a8); border-color:transparent; box-shadow:0 25px 60px rgba(107,33,168,0.3); transform:scale(1.03); }
+  .price-card:hover:not(.featured) { transform:translateY(-5px); box-shadow:0 20px 50px rgba(219,39,119,0.1); }
+  .price-badge { display:inline-block; background:rgba(244,114,182,0.15); color:var(--pink-deep); font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; padding:0.3rem 0.9rem; border-radius:100px; margin-bottom:1.2rem; font-weight:500; }
+  .price-card.featured .price-badge { background:rgba(255,255,255,0.2); color:#fff; }
+  .price-card h3 { font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--dark); margin-bottom:0.5rem; }
+  .price-card.featured h3 { color:#fff; }
+  .price-amount { font-family:'Playfair Display',serif; font-size:2.8rem; font-weight:700; color:var(--pink-deep); margin-bottom:0.2rem; line-height:1; }
+  .price-card.featured .price-amount { color:#fce7f3; }
+  .price-unit { font-size:0.85rem; color:var(--muted); margin-bottom:1.8rem; }
+  .price-card.featured .price-unit { color:rgba(255,255,255,0.6); }
+  .price-features { list-style:none; }
+  .price-features li { display:flex; align-items:flex-start; gap:0.7rem; font-size:0.9rem; color:var(--text); padding:0.45rem 0; border-bottom:1px solid rgba(0,0,0,0.05); }
+  .price-card.featured .price-features li { color:rgba(255,255,255,0.85); border-bottom-color:rgba(255,255,255,0.1); }
+  .price-features li::before { content:'✦'; color:var(--pink); font-size:0.65rem; margin-top:3px; flex-shrink:0; }
+  .price-card.featured .price-features li::before { color:#fce7f3; }
+
+  /* Occasions */
+  .occasions { background:#fff; }
+  .occasions-wrap { display:flex; flex-wrap:wrap; gap:0.8rem; margin-top:2.5rem; }
+  .occasion-tag { background:var(--cream); border:1px solid rgba(219,39,119,0.2); color:var(--pink-deep); padding:0.6rem 1.4rem; border-radius:100px; font-family:'Cormorant Garamond',serif; font-size:1.05rem; transition:all 0.25s; cursor:default; }
+  .occasion-tag:hover { background:var(--pink-deep); color:#fff; border-color:var(--pink-deep); transform:translateY(-2px); }
+
+  /* ── ORDER FORM SECTION ── */
+  .order-section { background:linear-gradient(135deg,#1a0a12 0%,#2d0a2e 100%); padding:5rem 1.5rem; }
+  .order-section .section-label { color:var(--pink); }
+  .order-section .section-title { color:#fff; }
+  .order-section .section-desc { color:rgba(255,255,255,0.5); }
+
+  .order-form-wrap {
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(244,114,182,0.15);
+    border-radius:28px;
+    padding:2.5rem;
+    margin-top:3rem;
+    backdrop-filter:blur(10px);
+    max-width:700px;
+  }
+
+  .form-row { margin-bottom:1.6rem; }
+  .form-row label { display:block; font-size:0.8rem; font-weight:500; color:rgba(255,255,255,0.6); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:0.55rem; }
+  html[lang="ar"] .form-row label { letter-spacing:0; font-size:0.88rem; }
+  .form-row input, .form-row select {
+    width:100%; padding:0.85rem 1.1rem;
+    background:rgba(255,255,255,0.07);
+    border:1px solid rgba(244,114,182,0.2);
+    border-radius:14px; color:#fff;
+    font-family:'DM Sans',sans-serif; font-size:0.95rem;
+    outline:none; transition:border-color 0.25s,background 0.25s;
+    appearance:none; -webkit-appearance:none;
+  }
+  html[lang="ar"] .form-row input,html[lang="ar"] .form-row select { font-family:'Tajawal',sans-serif; }
+  .form-row input::placeholder { color:rgba(255,255,255,0.3); }
+  .form-row input:focus, .form-row select:focus { border-color:var(--pink); background:rgba(244,114,182,0.08); }
+  .form-row select option { background:#2d0a2e; color:#fff; }
+
+  /* Theme selector cards */
+  .theme-selector { display:grid; grid-template-columns:repeat(2,1fr); gap:0.75rem; }
+  @media(min-width:500px){ .theme-selector { grid-template-columns:repeat(4,1fr); } }
+  .theme-option input[type=radio] { display:none; }
+  .theme-option label {
+    display:flex; flex-direction:column; align-items:center; gap:0.4rem;
+    padding:0.9rem 0.5rem; border-radius:14px; cursor:pointer;
+    border:2px solid rgba(255,255,255,0.1);
+    color:rgba(255,255,255,0.6); font-size:0.8rem; font-weight:500;
+    transition:all 0.25s; text-align:center;
+  }
+  .theme-option label span.dot { width:28px; height:28px; border-radius:50%; display:block; }
+  .theme-option.pink label { background:rgba(190,24,93,0.15); }
+  .theme-option.blue label { background:rgba(29,78,216,0.15); }
+  .theme-option.purple label { background:rgba(124,58,237,0.15); }
+  .theme-option.red label { background:rgba(220,38,38,0.15); }
+  .theme-option.pink .dot { background:linear-gradient(135deg,#be185d,#f472b6); }
+  .theme-option.blue .dot { background:linear-gradient(135deg,#1d4ed8,#60a5fa); }
+  .theme-option.purple .dot { background:linear-gradient(135deg,#7c3aed,#c084fc); }
+  .theme-option.red .dot { background:linear-gradient(135deg,#dc2626,#f87171); }
+  .theme-option input[type=radio]:checked + label { border-color:var(--pink); color:#fff; box-shadow:0 0 0 3px rgba(244,114,182,0.2); transform:scale(1.04); }
+
+  /* Mini bar toggle */
+  .minibar-toggle { display:flex; align-items:center; gap:1rem; }
+  .toggle-switch { position:relative; width:52px; height:28px; flex-shrink:0; }
+  .toggle-switch input { opacity:0; width:0; height:0; }
+  .toggle-slider {
+    position:absolute; inset:0;
+    background:rgba(255,255,255,0.1);
+    border-radius:100px; cursor:pointer;
+    transition:background 0.3s;
+    border:1px solid rgba(255,255,255,0.15);
+  }
+  .toggle-slider::before {
+    content:''; position:absolute;
+    width:20px; height:20px; border-radius:50%;
+    background:#fff; bottom:3px; left:3px;
+    transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .toggle-switch input:checked + .toggle-slider { background:linear-gradient(135deg,var(--pink-deep),var(--purple)); }
+  .toggle-switch input:checked + .toggle-slider::before { transform:translateX(24px); }
+  .toggle-label { color:rgba(255,255,255,0.75); font-size:0.95rem; }
+
+  /* Drinks section (hidden until minibar on) */
+  .drinks-section { display:none; margin-top:1.5rem; padding:1.5rem; background:rgba(244,114,182,0.06); border:1px solid rgba(244,114,182,0.15); border-radius:18px; }
+  .drinks-section.visible { display:block; animation:fadeUp 0.3s ease; }
+
+  .drink-row { display:flex; align-items:center; gap:1rem; margin-bottom:1rem; flex-wrap:wrap; }
+  .drink-label { color:rgba(255,255,255,0.8); font-size:0.9rem; min-width:120px; }
+  .drink-counter { display:flex; align-items:center; gap:0.6rem; }
+  .counter-btn {
+    width:30px; height:30px; border-radius:50%;
+    border:1px solid rgba(244,114,182,0.4);
+    background:rgba(244,114,182,0.1); color:var(--pink);
+    font-size:1.1rem; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition:all 0.2s; line-height:1;
+  }
+  .counter-btn:hover { background:var(--pink-deep); color:#fff; border-color:var(--pink-deep); }
+  .counter-val { color:#fff; font-size:1rem; font-weight:600; min-width:24px; text-align:center; }
+  .drinks-hint { font-size:0.8rem; color:rgba(255,255,255,0.4); margin-top:0.5rem; }
+
+  /* Submit btn */
+  .order-submit {
+    width:100%; padding:1rem 2rem; margin-top:2rem;
+    background:linear-gradient(135deg,var(--pink-deep),var(--purple));
+    color:#fff; border:none; border-radius:100px;
+    font-family:'DM Sans',sans-serif; font-size:1rem; font-weight:600;
+    cursor:pointer; transition:all 0.3s ease;
+    box-shadow:0 8px 30px rgba(219,39,119,0.4);
+    display:flex; align-items:center; justify-content:center; gap:0.6rem;
+  }
+  .order-submit:hover { transform:translateY(-3px); box-shadow:0 14px 40px rgba(219,39,119,0.5); }
+  html[lang="ar"] .order-submit { font-family:'Tajawal',sans-serif; font-size:1.05rem; }
+
+  /* Contact */
+  .contact { background:var(--dark); text-align:center; }
+  .contact .section-title { color:#fff; }
+  .contact .section-desc { color:rgba(255,255,255,0.5); margin:0 auto 2.5rem; }
+  .contact .section-label { color:var(--pink); }
+  .contact-options { display:flex; flex-wrap:wrap; gap:1rem; justify-content:center; margin-top:2.5rem; }
+  .contact-btn { display:inline-flex; align-items:center; gap:0.6rem; padding:0.9rem 2rem; border-radius:100px; font-size:0.95rem; font-weight:500; text-decoration:none; transition:all 0.3s ease; }
+  .contact-btn.whatsapp { background:#25d366; color:#fff; box-shadow:0 8px 25px rgba(37,211,102,0.35); }
+  .contact-btn.whatsapp:hover { transform:translateY(-3px); box-shadow:0 14px 35px rgba(37,211,102,0.45); }
+  .contact-btn.tiktok { background:linear-gradient(135deg,#010101,#161823); color:#fff; border:1px solid rgba(255,255,255,0.15); box-shadow:0 8px 25px rgba(0,0,0,0.4); position:relative; overflow:hidden; }
+  .contact-btn.tiktok::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(105,201,208,0.15),rgba(238,29,82,0.15)); opacity:0; transition:opacity 0.3s; }
+  .contact-btn.tiktok:hover { transform:translateY(-3px); box-shadow:0 14px 35px rgba(238,29,82,0.3); }
+  .contact-btn.tiktok:hover::before { opacity:1; }
+  .tiktok-icon { flex-shrink:0; }
+
+  footer { background:#0d0008; color:rgba(255,255,255,0.3); text-align:center; padding:1.5rem; font-size:0.8rem; letter-spacing:0.05em; }
+  footer span { color:var(--pink); }
+  body.lang-transitioning { opacity:0; transform:scale(0.99); }
+</style>
+</head>
+<body>
+
+<!-- LANG SWITCHER -->
+<div class="lang-switcher">
+  <button class="lang-btn active" data-lang="en">EN</button>
+  <button class="lang-btn" data-lang="fr">FR</button>
+  <button class="lang-btn" data-lang="ar">ع</button>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="confetti" id="confetti"></div>
+  <div class="hero-content">
+    <div class="hero-badge" data-i18n="hero.badge">✦ Party & Event Rentals ✦</div>
+    <h1>Best<br><em>Moment</em></h1>
+    <p class="hero-sub" data-i18n="hero.sub">All-in-one styled setups for every celebration</p>
+    <div class="hero-cta">
+      <a href="#pricing" class="btn btn-primary" data-i18n="hero.cta1">See Packages</a>
+      <a href="#order" class="btn btn-outline" data-i18n="hero.cta2">Book Now</a>
+    </div>
+  </div>
+  <div class="scroll-hint" data-i18n="hero.scroll">Scroll</div>
+</section>
+
+<!-- OFFER -->
+<section class="offer" id="services">
+  <div class="container">
+    <p class="section-label" data-i18n="offer.label">What We Offer</p>
+    <h2 class="section-title" data-i18n="offer.title">Everything you need,<br><em>ready to use</em></h2>
+    <p class="section-desc" data-i18n="offer.desc">Forget running around. We deliver a complete, beautifully styled setup — you just show up and enjoy.</p>
+    <div class="offer-grid">
+      <div class="offer-card"><div class="offer-icon">🎀</div><h3 data-i18n="offer.c1.title">Décor & Themed Setup</h3><p data-i18n="offer.c1.desc">Balloons, banners, themed decorations and full table arrangements styled to your chosen color theme.</p></div>
+      <div class="offer-card"><div class="offer-icon">🍽️</div><h3 data-i18n="offer.c2.title">Tableware & Dinnerware</h3><p data-i18n="offer.c2.desc">Elegant plates, cutlery, glasses, cushions, and all seating accessories — fully coordinated.</p></div>
+      <div class="offer-card"><div class="offer-icon">🎬</div><h3 data-i18n="offer.c3.title">Entertainment Equipment</h3><p data-i18n="offer.c3.desc">Projectors, cameras, lighting setups, and entertainment accessories for a magical atmosphere.</p></div>
+      <div class="offer-card"><div class="offer-icon">🎮</div><h3 data-i18n="offer.c4.title">Games & Activities</h3><p data-i18n="offer.c4.desc">Party games and fun activities to keep everyone entertained throughout the night.</p></div>
+      <div class="offer-card"><div class="offer-icon">🍹</div><h3 data-i18n="offer.c5.title">Mini Bar</h3><p data-i18n="offer.c5.desc">A fully stocked mini bar with drinks to keep the good vibes flowing all evening.</p></div>
+      <div class="offer-card"><div class="offer-icon">✨</div><h3 data-i18n="offer.c6.title">Zero Stress Delivery</h3><p data-i18n="offer.c6.desc">We set everything up so you don't have to. Just tell us the date and theme.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- THEMES -->
+<section class="themes" id="themes">
+  <div class="container">
+    <p class="section-label" data-i18n="themes.label">Color Themes</p>
+    <h2 class="section-title" data-i18n="themes.title">Pick your <em>vibe</em></h2>
+    <p class="section-desc" data-i18n="themes.desc">Every package comes in your choice of 4 stunning color themes — fully styled from head to toe.</p>
+    <div class="theme-grid">
+      <div class="theme-card pink"><div class="theme-dot">🩷</div><h3 data-i18n="themes.t1.title">Pink Dream</h3><p data-i18n="themes.t1.desc">Soft, romantic & feminine</p></div>
+      <div class="theme-card blue"><div class="theme-dot">💙</div><h3 data-i18n="themes.t2.title">Blue Fantasy</h3><p data-i18n="themes.t2.desc">Cool, elegant & dreamy</p></div>
+      <div class="theme-card purple"><div class="theme-dot">💜</div><h3 data-i18n="themes.t3.title">Purple Magic</h3><p data-i18n="themes.t3.desc">Mystical, luxurious & bold</p></div>
+      <div class="theme-card red"><div class="theme-dot">❤️</div><h3 data-i18n="themes.t4.title">Red Passion</h3><p data-i18n="themes.t4.desc">Vibrant, fierce & glamorous</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- OCCASIONS -->
+<section class="occasions" id="occasions">
+  <div class="container">
+    <p class="section-label" data-i18n="occ.label">Perfect For</p>
+    <h2 class="section-title" data-i18n="occ.title">Every <em>celebration</em><br>deserves the best</h2>
+    <p class="section-desc" data-i18n="occ.desc">Whether it's a cozy girls' night or an unforgettable birthday — we've got the perfect setup for every occasion.</p>
+    <div class="occasions-wrap">
+      <span class="occasion-tag" data-i18n="occ.t1">🎂 Birthday Parties</span>
+      <span class="occasion-tag" data-i18n="occ.t2">🌙 Girls' Nights</span>
+      <span class="occasion-tag" data-i18n="occ.t3">🎬 Movie Nights</span>
+      <span class="occasion-tag" data-i18n="occ.t4">💍 Engagement Celebrations</span>
+      <span class="occasion-tag" data-i18n="occ.t5">🎊 Special Occasions</span>
+      <span class="occasion-tag" data-i18n="occ.t6">🌸 Bridal Showers</span>
+      <span class="occasion-tag" data-i18n="occ.t7">🥂 Get-togethers</span>
+      <span class="occasion-tag" data-i18n="occ.t8">🎉 Surprise Parties</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <p class="section-label" data-i18n="gallery.label">Our Work</p>
+    <h2 class="section-title" data-i18n="gallery.title">A glimpse of<br><em>the magic</em></h2>
+    <p class="section-desc" data-i18n="gallery.desc">Real setups, real celebrations — every detail styled to perfection.</p>
+
+    <div class="masonry-grid" id="masonry-grid">
+
+      <!-- Item 1 — tall -->
+      <div class="masonry-item has-image tall" data-caption-en="" data-caption-fr="Installation Rêve Rose" data-caption-ar="إعداد حلم الوردي" onclick="openLightbox(this)">
+        <div class="gallery-placeholder">
+          <span class="ph-icon">🩷</span>
+          <span class="ph-label" data-i18n="gallery.ph.pink">Pink Cute Service</span>
+        </div>
+        <img src="photo1.jpg" alt="Pink Cute Service">
+<div class="img-overlay"><span>Pink Cute Service</span></div>
+      </div>
+
+      <!-- Item 2 — short -->
+      <div class="masonry-item has-image short" data-caption-en="Mini Bar" data-caption-fr="Mini Bar" data-caption-ar="ميني بار" onclick="openLightbox(this)">
+        <div class="gallery-placeholder">
+          <span class="ph-icon">🍹</span>
+          <span class="ph-label" data-i18n="gallery.ph.minibar">Mini Bar</span>
+        </div>
+        <img src="photo2.jpg" alt="Mini Bar">
+<div class="img-overlay"><span>Mini Bar</span></div>
+      </div>
+
+      <!-- Item 3 — medium -->
+      <div class="masonry-item has-image medium portrait-916" data-caption-en="Purple Magic Service" data-caption-fr="Installation Magie Violette" data-caption-ar="إعداد سحر البنفسجي" onclick="openLightbox(this)">
+        <div class="gallery-placeholder">
+          <span class="ph-icon">💜</span>
+          <span class="ph-label" data-i18n="gallery.ph.purple">Purple Magic Service</span>
+        </div>
+        <img src="photo3.jpg" alt="Purple Magic Service">
+<div class="img-overlay"><span>Purple Magic Service</span></div>
+      </div>
+
+      <!-- Item 4 — medium -->
+      <div class="masonry-item has-image medium" data-caption-en="Blue Fantasy Service" data-caption-fr="Installation Fantaisie Bleue" data-caption-ar="إعداد خيال الأزرق" onclick="openLightbox(this)">
+        <div class="gallery-placeholder">
+          <span class="ph-icon">💙</span>
+          <span class="ph-label" data-i18n="gallery.ph.blue">Blue Fantasy Service</span>
+        </div>
+        <img src="photo4.jpg" alt="Blue Fantasy Service">
+<div class="img-overlay"><span>Blue Fantasy Service</span></div>
+      </div>
+
+      <!-- Item 5 — tall -->
+      <div class="masonry-item has-image tall" data-caption-en="Red Passion Setup" data-caption-fr="Installation Passion Rouge" data-caption-ar="إعداد عاطفة الأحمر" onclick="openLightbox(this)">
+        <div class="gallery-placeholder">
+          <span class="ph-icon">❤️</span>
+          <span class="ph-label" data-i18n="gallery.ph.red">Red Passion Setup</span>
+        </div>
+        <img src="photo5.jpg" alt="Red Passion Setup">
+<div class="img-overlay"><span>Red Passion Setup</span></div>
+      </div>
+
+      <!-- Item 6 — short -->
+      <div class="masonry-item has-image short" data-caption-en="Drinks Selection" data-caption-fr="Sélection de Boissons" data-caption-ar="تشكيلة المشروبات" onclick="openLightbox(this)">
+        <div class="gallery-placeholder">
+          <span class="ph-icon">🥂</span>
+          <span class="ph-label" data-i18n="gallery.ph.drinks">Drinks Selection</span>
+        </div>
+        <img src="photo6.jpg" alt="Drinks Selection">
+<div class="img-overlay"><span>Drinks Selection</span></div>
+      </div>
+
+      <!-- Item 7 — short -->
+      <div class="masonry-item has-image short portrait-913" data-caption-en="Table Décor" data-caption-fr="Décoration de Table" data-caption-ar="زينة الطاولة" onclick="openLightbox(this)">
+        <div class="gallery-placeholder">
+          <span class="ph-icon">🎀</span>
+          <span class="ph-label" data-i18n="gallery.ph.decor">Table Décor</span>
+        </div>
+        <img src="photo7.jpg" alt="Table Décor">
+<div class="img-overlay"><span>Table Décor</span></div>
+      </div>
+
+      <!-- Item 8 — medium -->
+      <div class="masonry-item has-image medium portrait-916" data-caption-en="Birthday Party" data-caption-fr="Installation Forfait Complet" data-caption-ar="الباقة الكاملة" onclick="openLightbox(this)">
+        <div class="gallery-placeholder">
+          <span class="ph-icon">✨</span>
+          <span class="ph-label" data-i18n="gallery.ph.full">Birthday Party</span>
+        </div>
+        <img src="photo8.jpg" alt="Birthday Party">
+<div class="img-overlay"><span>Birthday Party</span></div>
+      </div>
+
+      <!-- Item 9 — tall -->
+      <div class="masonry-item has-image tall" data-caption-en="Girls' Night" data-caption-fr="Fête d'Anniversaire" data-caption-ar="حفلة عيد ميلاد" onclick="openLightbox(this)">
+        <div class="gallery-placeholder">
+          <span class="ph-icon">🎂</span>
+          <span class="ph-label" data-i18n="gallery.ph.birthday">Girls' Night</span>
+        </div>
+        <img src="photo9.jpg" alt="Girls' Night">
+<div class="img-overlay"><span>Girls' Night</span></div>
+      </div>
+
+      <!-- Item 10 — medium -->
+      <div class="masonry-item has-image medium" data-caption-en="Lighting & Atmosphere" data-caption-fr="Éclairage & Ambiance" data-caption-ar=" الإضاءة والجو" onclick="openLightbox(this)">
+        <div class="gallery-placeholder">
+          <span class="ph-icon">🎬</span>
+          <span class="ph-label" data-i18n="gallery.ph.lighting">Lighting & Atmosphere</span>
+        </div>
+        <img src="photo10.jpg" alt="Lighting & Atmosphere">
+<div class="img-overlay"><span>Lighting & Atmosphere</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+</div>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <p class="section-label" data-i18n="price.label">Pricing</p>
+    <h2 class="section-title" data-i18n="price.title">Simple, <em>all-inclusive</em><br>packages</h2>
+    <p class="section-desc" data-i18n="price.desc">No hidden fees. Pick your service, choose your theme, and we handle everything else.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-badge" data-i18n="price.p1.badge">Add-On</div>
+        <h3 data-i18n="price.p1.title">Mini Bar Only</h3>
+        <div class="price-amount">1,800</div>
+        <div class="price-unit" data-i18n="price.unit">MRU per 24h</div>
+        <ul class="price-features">
+          <li data-i18n="price.p1.f1">Fully stocked mini bar</li>
+          <li data-i18n="price.p1.f2">Curated drink selection</li>
+          <li data-i18n="price.p1.f3">Stylish bar setup</li>
+          <li data-i18n="price.p1.f4">Delivery & pickup included</li>
+        </ul>
+        <a href="#order" class="btn btn-primary" style="margin-top:2rem;width:100%;text-align:center;display:block;" data-i18n="price.book">Book This</a>
+      </div>
+      <div class="price-card featured">
+        <div class="price-badge" data-i18n="price.p2.badge">Most Popular</div>
+        <h3 data-i18n="price.p2.title">Full Package</h3>
+        <div class="price-amount">3,500</div>
+        <div class="price-unit" data-i18n="price.unit">MRU per 24hZQAz</div>
+        <ul class="price-features">
+          <li data-i18n="price.p2.f1">Complete themed décor</li>
+          <li data-i18n="price.p2.f2">Tableware & dinnerware</li>
+          <li data-i18n="price.p2.f3">Seating accessories & cushions</li>
+          <li data-i18n="price.p2.f4">Games & entertainment</li>
+          <li data-i18n="price.p2.f5">Projector, camera & lighting</li>
+          <li data-i18n="price.p2.f7">Your choice of color theme</li>
+          <li data-i18n="price.p2.f8">Full setup & teardown</li>
+        </ul>
+        <a href="#order" class="btn" style="background:#fff;color:#831843;font-weight:600;display:block;text-align:center;border-radius:100px;padding:0.85rem 2rem;text-decoration:none;transition:all 0.3s;margin-top:2rem;" data-i18n="price.book">Book This</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ORDER FORM ── -->
+<section class="order-section" id="order">
+  <div class="container">
+    <p class="section-label" data-i18n="order.label">Order Now</p>
+    <h2 class="section-title" data-i18n="order.title">Reserve your <em>Best Moment</em></h2>
+    <p class="section-desc" data-i18n="order.desc">Fill in your details and we'll confirm your booking on WhatsApp instantly.</p>
+
+    <div class="order-form-wrap">
+      <div class="form-row">
+        <label data-i18n="order.name.label">Full Name</label>
+        <input type="text" id="o-name" data-i18n-placeholder="order.name.ph" placeholder="Your full name" autocomplete="off">
+      </div>
+      <div class="form-row">
+        <label data-i18n="order.phone.label">Phone Number</label>
+        <input type="tel" id="o-phone" data-i18n-placeholder="order.phone.ph" placeholder="example : 41 85 09 81">
+      </div>
+      <div class="form-row">
+        <label data-i18n="order.pkg.label">Package</label>
+        <select id="o-package">
+          <option value="" data-i18n="order.pkg.opt0">— Select a package —</option>
+          <option value="full" data-i18n="order.pkg.opt1">Full Package (3,500 MRU)</option>
+          <option value="minibar" data-i18n="order.pkg.opt2">Mini Bar Only (1,800 MRU)</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label data-i18n="order.theme.label">Color Theme</label>
+        <div class="theme-selector">
+          <div class="theme-option pink">
+            <input type="radio" name="theme" id="th-pink" value="Pink 🩷">
+            <label for="th-pink"><span class="dot"></span><span data-i18n="order.theme.pink">Pink 🩷</span></label>
+          </div>
+          <div class="theme-option blue">
+            <input type="radio" name="theme" id="th-blue" value="Blue 💙">
+            <label for="th-blue"><span class="dot"></span><span data-i18n="order.theme.blue">Blue 💙</span></label>
+          </div>
+          <div class="theme-option purple">
+            <input type="radio" name="theme" id="th-purple" value="Purple 💜">
+            <label for="th-purple"><span class="dot"></span><span data-i18n="order.theme.purple">Purple 💜</span></label>
+          </div>
+          <div class="theme-option red">
+            <input type="radio" name="theme" id="th-red" value="Red ❤️">
+            <label for="th-red"><span class="dot"></span><span data-i18n="order.theme.red">Red ❤️</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <label data-i18n="order.minibar.label">Add Mini Bar?</label>
+        <div class="minibar-toggle">
+          <label class="toggle-switch">
+            <input type="checkbox" id="o-minibar">
+            <span class="toggle-slider"></span>
+          </label>
+          <span class="toggle-label" data-i18n="order.minibar.toggle">Include mini bar (+1,800 MRU)</span>
+        </div>
+      </div>
+      <div class="drinks-section" id="drinks-section">
+        <p style="color:rgba(255,255,255,0.65);font-size:0.9rem;margin-bottom:1.2rem;" data-i18n="order.drinks.title">How many drinks per color?</p>
+        <div class="drink-row">
+          <span class="drink-label" data-i18n="order.drinks.pink">🩷 Pink drinks</span>
+          <div class="drink-counter">
+            <button class="counter-btn" onclick="changeCount('pink',-1)">−</button>
+            <span class="counter-val" id="cnt-pink">0</span>
+            <button class="counter-btn" onclick="changeCount('pink',1)">+</button>
+          </div>
+        </div>
+        <div class="drink-row">
+          <span class="drink-label" data-i18n="order.drinks.blue">💙 Blue drinks</span>
+          <div class="drink-counter">
+            <button class="counter-btn" onclick="changeCount('blue',-1)">−</button>
+            <span class="counter-val" id="cnt-blue">0</span>
+            <button class="counter-btn" onclick="changeCount('blue',1)">+</button>
+          </div>
+        </div>
+        <div class="drink-row">
+          <span class="drink-label" data-i18n="order.drinks.purple">💜 Purple drinks</span>
+          <div class="drink-counter">
+            <button class="counter-btn" onclick="changeCount('purple',-1)">−</button>
+            <span class="counter-val" id="cnt-purple">0</span>
+            <button class="counter-btn" onclick="changeCount('purple',1)">+</button>
+          </div>
+        </div>
+        <div class="drink-row">
+          <span class="drink-label" data-i18n="order.drinks.red">❤️ Red drinks</span>
+          <div class="drink-counter">
+            <button class="counter-btn" onclick="changeCount('red',-1)">−</button>
+            <span class="counter-val" id="cnt-red">0</span>
+            <button class="counter-btn" onclick="changeCount('red',1)">+</button>
+          </div>
+        </div>
+        <p class="drinks-hint" data-i18n="order.drinks.hint">Enter 0 if you don't want a specific color.</p>
+      </div>
+
+      <button class="order-submit" onclick="submitOrder()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span data-i18n="order.submit">Send Order on WhatsApp</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <p class="section-label" data-i18n="contact.label">Get In Touch</p>
+    <h2 class="section-title" data-i18n="contact.title">Ready to create your<br><em>Best Moment?</em></h2>
+    <p class="section-desc" data-i18n="contact.desc">Send us a message and we'll help you plan every detail. Let's make it unforgettable.</p>
+    <div class="contact-options">
+      <a href="https://wa.me/22241850981" target="_blank" class="contact-btn whatsapp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span data-i18n="contact.wa">WhatsApp</span>
+      </a>
+      <a href="https://www.tiktok.com/@best.moment760?_r=1&_t=ZS-96ul0r8tMnf" target="_blank" class="contact-btn tiktok">
+        <svg class="tiktok-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.75a4.85 4.85 0 01-1.01-.06z"/>
+        </svg>
+        <span data-i18n="contact.tiktok">TikTok</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p data-i18n="footer.text">© 2026 <span>Best Moment </span>✦ best moment صُنع بـحب من ✦ </p>
+</footer>
+
+<script>
+// ── DRINK COUNTERS ──
+const counts = { pink:0, blue:0, purple:0, red:0 };
+function changeCount(color, delta) {
+  counts[color] = Math.max(0, counts[color] + delta);
+  document.getElementById('cnt-' + color).textContent = counts[color];
+}
+
+// ── MINIBAR TOGGLE ──
+const minibarToggle = document.getElementById('o-minibar');
+if (minibarToggle) {
+  minibarToggle.addEventListener('change', function() {
+    const ds = document.getElementById('drinks-section');
+    if (!ds) return;
+    ds.classList.toggle('visible', this.checked);
+  });
+}
+
+// ── LIGHTBOX ──
+function openLightbox(item) {
+  const img = item.querySelector('img');
+  if (!img) return; // only open when a real image exists
+  const lb = document.getElementById('lightbox');
+  document.getElementById('lightbox-img').src = img.src;
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(e) {
+  if (e && e.target !== document.getElementById('lightbox') && !e.target.classList.contains('lightbox-close')) return;
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { document.getElementById('lightbox').classList.remove('open'); document.body.style.overflow = ''; } });
+
+// ── SUBMIT ORDER ──
+function submitOrder() {
+  const name    = document.getElementById('o-name').value.trim();
+  const phone   = document.getElementById('o-phone').value.trim();
+  const pkg     = document.getElementById('o-package');
+  const pkgVal  = pkg.options[pkg.selectedIndex]?.text || '';
+  const theme   = document.querySelector('input[name="theme"]:checked')?.value || '';
+  const minibar = document.getElementById('o-minibar').checked;
+  const lang    = document.documentElement.lang;
+
+  if (!name || !phone || !pkgVal || pkg.value === '') {
+    alert(lang === 'ar' ? 'يرجى ملء جميع الحقول المطلوبة' : lang === 'fr' ? 'Veuillez remplir tous les champs obligatoires.' : 'Please fill in all required fields.');
+    return;
+  }
+  if (!theme) {
+    alert(lang === 'ar' ? 'يرجى اختيار ثيم لوني' : lang === 'fr' ? 'Veuillez choisir un thème couleur.' : 'Please select a color theme.');
+    return;
+  }
+
+  let msg = '';
+  if (lang === 'ar') {
+    msg = `🎉 *طلب جديد – Best Moment*\n\n👤 الاسم: ${name}\n📞 الهاتف: ${phone}\n📦 السرفيس: ${pkgVal}\n🎨 الثيم: ${theme}\n🍹 ميني بار: ${minibar ? 'نعم ✅' : 'لا'}`;
+    if (minibar) msg += `\n\n*تفاصيل المشروبات:*\n🩷 روز: ${counts.pink}\n💙 أزرق: ${counts.blue}\n💜 فيولى: ${counts.purple}\n❤️ أحمر: ${counts.red}`;
+  } else if (lang === 'fr') {
+    msg = `🎉 *Nouvelle commande – Best Moment*\n\n👤 Nom: ${name}\n📞 Téléphone: ${phone}\n📦 Forfait: ${pkgVal}\n🎨 Thème: ${theme}\n🍹 Mini Bar: ${minibar ? 'Oui ✅' : 'Non'}`;
+    if (minibar) msg += `\n\n*Détail des boissons:*\n🩷 Rose: ${counts.pink}\n💙 Bleu: ${counts.blue}\n💜 Violet: ${counts.purple}\n❤️ Rouge: ${counts.red}`;
+  } else {
+    msg = `🎉 *New Order – Best Moment*\n\n👤 Name: ${name}\n📞 Phone: ${phone}\n📦 Package: ${pkgVal}\n🎨 Theme: ${theme}\n🍹 Mini Bar: ${minibar ? 'Yes ✅' : 'No'}`;
+    if (minibar) msg += `\n\n*Drink details:*\n🩷 Pink: ${counts.pink}\n💙 Blue: ${counts.blue}\n💜 Purple: ${counts.purple}\n❤️ Red: ${counts.red}`;
+  }
+  msg += '\n\n_Sent from bestmoment.com_';
+  window.open(`https://wa.me/22241850981?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// ── TRANSLATIONS ──
+const i18n = {
+  en: {
+    "hero.badge":"✦ Party & Event Rentals ✦","hero.sub":"All-in-one styled setups for every celebration",
+    "hero.cta1":"See Packages","hero.cta2":"Book Now","hero.scroll":"Scroll",
+    "offer.label":"What We Offer","offer.title":"Everything you need,<br><em>ready to use</em>",
+    "offer.desc":"Forget running around. We deliver a complete, beautifully styled setup — you just show up and enjoy.",
+    "offer.c1.title":"Décor & Themed Setup","offer.c1.desc":"Balloons, banners, themed decorations and full table arrangements styled to your chosen color theme.",
+    "offer.c2.title":"Tableware & Dinnerware","offer.c2.desc":"Elegant plates, cutlery, glasses, cushions, and all seating accessories — fully coordinated.",
+    "offer.c3.title":"Entertainment Equipment","offer.c3.desc":"Projectors, cameras, lighting setups, and entertainment accessories for a magical atmosphere.",
+    "offer.c4.title":"Games & Activities","offer.c4.desc":"Party games and fun activities to keep everyone entertained throughout the night.",
+    "offer.c5.title":"Mini Bar","offer.c5.desc":"A fully stocked mini bar with drinks to keep the good vibes flowing all evening.",
+    "offer.c6.title":"Zero Stress Delivery","offer.c6.desc":"We set everything up so you don't have to. Just tell us the date and theme.",
+    "themes.label":"Color Themes","themes.title":"Pick your <em>vibe</em>","themes.desc":"Every package comes in your choice of 4 stunning color themes — fully styled from head to toe.",
+    "themes.t1.title":"Pink Dream","themes.t1.desc":"Soft, romantic & feminine",
+    "themes.t2.title":"Blue Fantasy","themes.t2.desc":"Cool, elegant & dreamy",
+    "themes.t3.title":"Purple Magic","themes.t3.desc":"Mystical, luxurious & bold",
+    "themes.t4.title":"Red Passion","themes.t4.desc":"Vibrant, fierce & glamorous",
+    "occ.label":"Perfect For","occ.title":"Every <em>celebration</em><br>deserves the best",
+    "occ.desc":"Whether it's a cozy girls' night or an unforgettable birthday — we've got the perfect setup for every occasion.",
+    "occ.t1":"🎂 Birthday Parties","occ.t2":"🌙 Girls' Nights","occ.t3":"🎬 Movie Nights",
+    "occ.t4":"💍 Engagement Celebrations","occ.t5":"🎊 Special Occasions",
+    "occ.t6":"🌸 Bridal Showers","occ.t7":"🥂 Get-togethers","occ.t8":"🎉 Surprise Parties",
+    "gallery.label":"Our Work","gallery.title":"A glimpse of<br><em>the magic</em>","gallery.desc":"Real setups, real celebrations — every detail styled to perfection.",
+    "gallery.ph.pink":"Pink Dream Setup","gallery.ph.minibar":"Mini Bar","gallery.ph.purple":"Purple Magic Setup",
+    "gallery.ph.blue":"Blue Fantasy Setup","gallery.ph.red":"Red Passion Setup","gallery.ph.drinks":"Drinks Selection",
+    "gallery.ph.decor":"Table Décor","gallery.ph.full":"Full Package Setup","gallery.ph.birthday":"Birthday Party","gallery.ph.lighting":"Lighting & Atmosphere",
+    "price.label":"Pricing","price.title":"Simple, <em>all-inclusive</em><br>packages",
+    "price.desc":"No hidden fees. Pick your package, choose your theme, and we handle everything else.",
+    "price.unit":"MRU per event","price.book":"Book This",
+    "price.p1.badge":"Add-On","price.p1.title":"Mini Bar Only",
+    "price.p1.f1":"Fully stocked mini bar","price.p1.f2":"Curated drink selection","price.p1.f3":"Stylish bar setup","price.p1.f4":"Delivery & pickup included",
+    "price.p2.badge":"Most Popular","price.p2.title":"Full Package",
+    "price.p2.f1":"Complete themed décor","price.p2.f2":"Tableware & dinnerware","price.p2.f3":"Seating accessories & cushions","price.p2.f4":"Games & entertainment","price.p2.f5":"Projector, camera & lighting","price.p2.f7":"Your choice of color theme","price.p2.f8":"Full setup & teardown",
+    "order.label":"Order Now","order.title":"Reserve your <em>Best Moment</em>","order.desc":"Fill in your details and we'll confirm your booking on WhatsApp instantly.",
+    "order.name.label":"Full Name","order.name.ph":"Your full name",
+    "order.phone.label":"Phone Number","order.phone.ph":"e.g. 22241850981",
+    "order.pkg.label":"Package","order.pkg.opt0":"— Select a package —","order.pkg.opt1":"Full Package (3,500 MRU)","order.pkg.opt2":"Mini Bar Only (1,800 MRU)",
+    "order.theme.label":"Color Theme","order.theme.pink":"Pink 🩷","order.theme.blue":"Blue 💙","order.theme.purple":"Purple 💜","order.theme.red":"Red ❤️",
+    "order.minibar.label":"Add Mini Bar?","order.minibar.toggle":"Include mini bar (+1,800 MRU)",
+    "order.drinks.title":"How many drinks per color?","order.drinks.pink":"🩷 Pink drinks","order.drinks.blue":"💙 Blue drinks","order.drinks.purple":"💜 Purple drinks","order.drinks.red":"❤️ Red drinks","order.drinks.hint":"Enter 0 if you don't want a specific color.",
+    "order.submit":"Send Order on WhatsApp",
+    "contact.label":"Get In Touch","contact.title":"Ready to create your<br><em>Best Moment?</em>","contact.desc":"Send us a message and we'll help you plan every detail. Let's make it unforgettable.","contact.wa":"WhatsApp","contact.tiktok":"TikTok",
+    "footer.text":"© 2025 <span>Best Moment</span> ✦ best moment صُنع بـحب من ✦"
+  },
+  fr: {
+    "hero.badge":"✦ Location d'événements & fêtes ✦","hero.sub":"Des installations complètes pour chaque célébration",
+    "hero.cta1":"Voir les forfaits","hero.cta2":"Réserver","hero.scroll":"Défiler",
+    "offer.label":"Nos Services","offer.title":"Tout ce qu'il vous faut,<br><em>prêt à l'emploi</em>",
+    "offer.desc":"Oubliez le stress. Nous livrons une installation complète et stylisée — vous n'avez qu'à profiter.",
+    "offer.c1.title":"Décor & Thème","offer.c1.desc":"Ballons, banderoles, décorations thématiques et mises en table adaptées à votre couleur choisie.",
+    "offer.c2.title":"Vaisselle & Art de la table","offer.c2.desc":"Assiettes élégantes, couverts, verres, coussins et accessoires — entièrement coordonnés.",
+    "offer.c3.title":"Équipement de divertissement","offer.c3.desc":"Projecteurs, appareils photo, éclairages et accessoires pour une atmosphère magique.",
+    "offer.c4.title":"Jeux & Activités","offer.c4.desc":"Jeux et activités festives pour divertir tous vos invités toute la soirée.",
+    "offer.c5.title":"Mini Bar","offer.c5.desc":"Un mini bar bien garni pour maintenir l'ambiance festive toute la nuit.",
+    "offer.c6.title":"Livraison sans stress","offer.c6.desc":"Nous installons tout pour vous. Dites-nous juste la date et le thème.",
+    "themes.label":"Thèmes colorés","themes.title":"Choisissez votre <em>ambiance</em>","themes.desc":"Chaque forfait est disponible en 4 superbes thèmes colorés — stylisés de A à Z.",
+    "themes.t1.title":"Rêve Rose","themes.t1.desc":"Doux, romantique & féminin",
+    "themes.t2.title":"Fantaisie Bleue","themes.t2.desc":"Cool, élégant & rêveur",
+    "themes.t3.title":"Magie Violette","themes.t3.desc":"Mystique, luxueux & audacieux",
+    "themes.t4.title":"Passion Rouge","themes.t4.desc":"Vibrant, intense & glamour",
+    "occ.label":"Idéal Pour","occ.title":"Chaque <em>célébration</em><br>mérite le meilleur",
+    "occ.desc":"Que ce soit une soirée entre filles ou un anniversaire inoubliable — nous avons la configuration parfaite.",
+    "occ.t1":"🎂 Anniversaires","occ.t2":"🌙 Soirées entre filles","occ.t3":"🎬 Soirées cinéma",
+    "occ.t4":"💍 Fiançailles","occ.t5":"🎊 Occasions spéciales",
+    "occ.t6":"🌸 Enterrements de vie de jeune fille","occ.t7":"🥂 Retrouvailles","occ.t8":"🎉 Fêtes surprises",
+    "gallery.label":"Notre Travail","gallery.title":"Un aperçu de<br><em>la magie</em>","gallery.desc":"De vrais décors, de vraies célébrations — chaque détail stylisé à la perfection.",
+    "gallery.ph.pink":"Installation Rêve Rose","gallery.ph.minibar":"Mini Bar","gallery.ph.purple":"Installation Magie Violette",
+    "gallery.ph.blue":"Installation Fantaisie Bleue","gallery.ph.red":"Installation Passion Rouge","gallery.ph.drinks":"Sélection de Boissons",
+    "gallery.ph.decor":"Décoration de Table","gallery.ph.full":"Installation Forfait Complet","gallery.ph.birthday":"Fête d'Anniversaire","gallery.ph.lighting":"Éclairage & Ambiance",
+    "price.label":"Tarifs","price.title":"Des forfaits simples<br>et <em>tout inclus</em>",
+    "price.desc":"Aucun frais caché. Choisissez votre forfait, votre thème, et nous gérons tout le reste.",
+    "price.unit":"MRU par événement","price.book":"Réserver",
+    "price.p1.badge":"Supplément","price.p1.title":"Mini Bar seul",
+    "price.p1.f1":"Mini bar entièrement garni","price.p1.f2":"Sélection de boissons","price.p1.f3":"Installation élégante","price.p1.f4":"Livraison & récupération incluses",
+    "price.p2.badge":"Le plus populaire","price.p2.title":"Forfait Complet",
+    "price.p2.f1":"Décoration thématique complète","price.p2.f2":"Vaisselle & art de la table","price.p2.f3":"Coussins & accessoires","price.p2.f4":"Jeux & divertissements","price.p2.f5":"Projecteur, caméra & éclairage","price.p2.f7":"Thème couleur au choix","price.p2.f8":"Installation & démontage complets",
+    "order.label":"Commander","order.title":"Réservez votre <em>Best Moment</em>","order.desc":"Remplissez vos informations et nous confirmerons votre réservation sur WhatsApp.",
+    "order.name.label":"Nom complet","order.name.ph":"Votre nom complet",
+    "order.phone.label":"Numéro de téléphone","order.phone.ph":"ex. 22241850981",
+    "order.pkg.label":"Forfait","order.pkg.opt0":"— Sélectionner un forfait —","order.pkg.opt1":"Forfait complet (3 500 MRU)","order.pkg.opt2":"Mini Bar seul (1 800 MRU)",
+    "order.theme.label":"Thème couleur","order.theme.pink":"Rose 🩷","order.theme.blue":"Bleu 💙","order.theme.purple":"Violet 💜","order.theme.red":"Rouge ❤️",
+    "order.minibar.label":"Ajouter un mini bar ?","order.minibar.toggle":"Inclure le mini bar (+1 800 MRU)",
+    "order.drinks.title":"Combien de boissons par couleur ?","order.drinks.pink":"🩷 Boissons roses","order.drinks.blue":"💙 Boissons bleues","order.drinks.purple":"💜 Boissons violettes","order.drinks.red":"❤️ Boissons rouges","order.drinks.hint":"Entrez 0 si vous ne souhaitez pas une couleur spécifique.",
+    "order.submit":"Envoyer la commande sur WhatsApp",
+    "contact.label":"Contactez-nous","contact.title":"Prête à vivre votre<br><em>Best Moment ?</em>","contact.desc":"Envoyez-nous un message et nous vous aiderons à tout planifier. Faisons quelque chose d'inoubliable.","contact.wa":"WhatsApp","contact.tiktok":"TikTok",
+    "footer.text":"© 2026 <span>Best Moment</span>✦  صُنع بـحب من طرف بست مومنت  ✦"
+  },
+  ar: {
+    "hero.badge":"✦ من تأجير أدوات الحفلات والفعاليات ✦","hero.sub":"   ذ كامل ألي تحتاجي ",
+    "hero.cta1":"سرفيسنا ","hero.cta2":"احجزي الآن","hero.scroll":"scroll",
+    "offer.label":"ما نقدمه","offer.title":"كل ما تحتاجينه،<br><em>جاهز للاستخدام</em>",
+    "offer.desc":"  لا تتعبي و تفتري راسك بالدفعة شور أهل سرفيسات و رفيدهم و طريحهم نحن نجيبولك سرفيس كامل و منسق فبلد منين بغيتي— عليكِ الا الحضور والاستمتاع.",
+    "offer.c1.title":"الديكور و الزينة","offer.c1.desc":"ورود، سنادل، زينة موضوعية، و ترتيب طابلة متكامل بالون ألي تبغي أنتِ",
+    "offer.c2.title":"أدوات المائدة","offer.c2.desc":"بلاتات أنيقات، أدوات مائدة، كيسان، و سايد و جميع أكسسوارات الجلسة المنسقة بالكامل",
+    "offer.c3.title":"معدات الترفيه","offer.c3.desc":"بروجيكتورات، كاميرات، إضاءة احترافية وإكسسوارات لأجواء ساحرة.",
+    "offer.c4.title":"الألعاب والأنشطة","offer.c4.desc":"نوعين من لعبة صراحة، لعبة تنظيم لباش، كاشف الكذب، xo... ",
+    "offer.c5.title":"ميني بار","offer.c5.desc":"ميني بار مجهّز بالكامل بالزينة لإضفاء البهجة طوال السهرة.",
+    "offer.c6.title":"توصيل بدون تعب","offer.c6.desc":"نحن نجهّزو كل شيء لك. الا قولى غاىتك و التاريخ والثيم.",
+    "themes.label":"الثيمات اللونية","themes.title":"اختاري <em>أجواءك</em>","themes.desc":"كل باقة متاحة بـ 4 ثيمات لونية رائعة — مُنسَّقة من أول لآخر تفصيل.",
+    "themes.t1.title":"روز","themes.t1.desc":"ناعم، كيوت وأنثوي",
+    "themes.t2.title":" الأزرق","themes.t2.desc":"هادئ، أنيق وحالم",
+    "themes.t3.title":" فيولى","themes.t3.desc":"غامض، فاخر وجريء",
+    "themes.t4.title":" أحمر","themes.t4.desc":"رومانسي، جذاب وساحر",
+    "occ.label":"مثالي لـ","occ.title":"كل <em>احتفال</em><br>يستحق الأفضل",
+    "occ.desc":"سواء كانت سهرة بنات هادئة وللا انيفرسير حقيقي — عندنا السرفيس المثالي لكل مناسبة.",
+    "occ.t1":"🎂 انيفرسيرات","occ.t2":"🌙 سهرات البنات","occ.t3":"🎬 ليالي الأفلام",
+    "occ.t4":"💍 حفلات الخطوبة","occ.t5":"🎊 المناسبات الخاصة",
+    "occ.t6":"🌸 حفلات العروس","occ.t7":"🥂 التجمعات","occ.t8":"🎉 الحفلات المفاجئة",
+    "gallery.label":"أعمالنا","gallery.title":"لمحة من<br><em>السحر</em>","gallery.desc":"إعدادات حقيقية، احتفالات حقيقية — كل تفصيل مُنسَّق بعناية.",
+    "gallery.ph.pink":"إعداد حلم الوردي","gallery.ph.minibar":"ميني بار","gallery.ph.purple":"إعداد سحر البنفسجي",
+    "gallery.ph.blue":"إعداد خيال الأزرق","gallery.ph.red":"إعداد عاطفة الأحمر","gallery.ph.drinks":"تشكيلة المشروبات",
+    "gallery.ph.decor":"زينة الطاولة","gallery.ph.full":"الباقة الكاملة","gallery.ph.birthday":"حفلة عيد ميلاد","gallery.ph.lighting":"الإضاءة والأجواء",
+    "price.label":"الأسعار","price.title":"باقات بسيطة<br>و<em>شاملة للكل</em>",
+    "price.desc":"لا رسوم خفية. اختاري الباقة، حددي الثيم، ونحن نتكفل بالباقي.",
+    "price.unit":"أوقية جديدة / 24h","price.book":"احجزي الآن",
+    "price.p1.badge":"إضافة","price.p1.title":"ميني بار فقط",
+    "price.p1.f1":"ميني بار مجهّز بالكامل","price.p1.f2":"تشكيلة مشروبات مختارة","price.p1.f3":"إعداد أنيق للبار","price.p1.f4":"التوصيل والاسترجاع شاملان",
+    "price.p2.badge":"الأكثر طلباً","price.p2.title":"الباقة الكاملة",
+    "price.p2.f1":"ديكور موضوعي متكامل","price.p2.f2":"أدوات مائدة وصحون","price.p2.f3":"وسائد وإكسسوارات الجلسة","price.p2.f4":"ألعاب وترفيه","price.p2.f5":"بروجيكتور وكاميرا وإضاءة","price.p2.f7":"اختياركِ للثيم اللوني","price.p2.f8":"التجهيز والفك الكامل",
+    "order.label":"اطلبي الآن","order.title":"احجزي <em>لحظتك الجميلة</em>","order.desc":"أدخلي بياناتك وسنؤكد حجزك عبر واتساب فوراً.",
+    "order.name.label":"الاسم الكامل","order.name.ph":"اسمك الكامل",
+    "order.phone.label":"رقم الهاتف","order.phone.ph":"مثال: 22241850981",
+    "order.pkg.label":"الباقة","order.pkg.opt0":"— اختاري باقة —","order.pkg.opt1":"الباقة الكاملة (3500 أوقية)","order.pkg.opt2":"ميني بار فقط (1800 أوقية)",
+    "order.theme.label":"الثيم اللوني","order.theme.pink":"روز 🩷","order.theme.blue":"أزرق 💙","order.theme.purple":"فيولى 💜","order.theme.red":"أحمر ❤️",
+    "order.minibar.label":"إضافة ميني بار؟","order.minibar.toggle":"مع ميني بار (+1800 أوقية)",
+    "order.drinks.title":"كم مشروباً من كل لون؟","order.drinks.pink":"🩷 مشروبات روز","order.drinks.blue":"💙 مشروبات زرقاء","order.drinks.purple":"💜 مشروبات فىولى","order.drinks.red":"❤️ مشروبات حمراء","order.drinks.hint":"ضعي 0 إذا لا تريدي لوناً معيناً.",
+    "order.submit":"أرسلي الطلب عبر واتساب",
+    "contact.label":"تواصلي معنا","contact.title":"هل أنتِ مستعدة لـ<br><em>أجمل لحظاتك؟</em>","contact.desc":"أرسلي لنا رسالة وسنساعدك في التخطيط لكل التفاصيل. لنجعلها لا تُنسى.","contact.wa":"واتساب","contact.tiktok":"تيك توك",
+    "footer.text":"© 2025 <span>Best Moment</span>     ✦ best moment صُنع بـحب من ✦ "
+  },
+};
+
+let currentLang = 'en';
+
+function applyLang(lang) {
+  const dict = i18n[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key] !== undefined) el.innerHTML = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (dict[key] !== undefined) el.placeholder = dict[key];
+  });
+  document.querySelectorAll('select option[data-i18n]').forEach(opt => {
+    const key = opt.getAttribute('data-i18n');
+    if (dict[key] !== undefined) opt.textContent = dict[key];
+  });
+  const html = document.documentElement;
+  html.setAttribute('lang', lang);
+  html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  currentLang = lang;
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const lang = btn.dataset.lang;
+    if (lang === currentLang) return;
+    document.body.classList.add('lang-transitioning');
+    setTimeout(() => { applyLang(lang); document.body.classList.remove('lang-transitioning'); }, 220);
+  });
+});
+
+
+const themeToggle = document.getElementById('themeToggle');
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    const isDark = document.body.classList.contains('dark-mode');
+    themeToggle.setAttribute('aria-label', isDark ? 'Toggle light mode' : 'Toggle dark mode');
+    themeToggle.querySelector('span').textContent = isDark ? '☀' : '☾';
+    themeToggle.querySelector('strong').textContent = isDark ? 'Light' : 'Dark';
+  });
+}
+// ── CONFETTI ──
+const confetti = document.getElementById('confetti');
+const colors = ['#f472b6','#a855f7','#60a5fa','#f87171','#fbbf24','#34d399'];
+for (let i = 0; i < 40; i++) {
+  const dot = document.createElement('span');
+  dot.style.cssText = `left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${6+Math.random()*10}s;animation-delay:${Math.random()*10}s;width:${4+Math.random()*6}px;height:${4+Math.random()*6}px;border-radius:${Math.random()>0.5?'50%':'2px'};`;
+  confetti.appendChild(dot);
+}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => { e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'}); });
+});
+</script>
+</body>
+</html>
